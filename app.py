@@ -35,6 +35,7 @@ st.set_page_config(
 # -------------------------------------------------------------------
 # Styling
 # -------------------------------------------------------------------
+
 st.markdown(
     """
     <style>
@@ -102,6 +103,7 @@ st.markdown(
         box-shadow: 0 0 0 2px rgba(34, 211, 238, .18) !important;
         outline: none !important;
     }
+
     /* Explanation language label and dropdown - compatible with current Streamlit DOM */
     [data-testid="stSelectbox"] [data-testid="stWidgetLabel"],
     [data-testid="stSelectbox"] [data-testid="stWidgetLabel"] p,
@@ -187,7 +189,7 @@ st.markdown(
     }
     [data-testid="stTabs"] [role="tab"][aria-selected="true"] {
         color: #ffffff !important;
-        background: #0f766e !important;
+        background: linear-gradient(90deg, #0878ff, #06b6d4) !important;
         border: 1px solid #22d3ee !important;
         box-shadow: 0 0 0 1px rgba(34, 211, 238, .18) !important;
     }
@@ -195,6 +197,7 @@ st.markdown(
         display: none !important;
         content: none !important;
     }
+
     .stButton > button {
         background: linear-gradient(90deg, #0878ff, #06b6d4);
         color: white !important;
@@ -261,6 +264,7 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
 
 
 # -------------------------------------------------------------------
