@@ -102,7 +102,7 @@ st.markdown(
         box-shadow: 0 0 0 2px rgba(34, 211, 238, .18) !important;
         outline: none !important;
     }
-    /* Explanation language label and dropdown */
+    /* Explanation language label and dropdown - compatible with current Streamlit DOM */
     [data-testid="stSelectbox"] [data-testid="stWidgetLabel"],
     [data-testid="stSelectbox"] [data-testid="stWidgetLabel"] p,
     [data-testid="stSelectbox"] label,
@@ -114,10 +114,9 @@ st.markdown(
     [data-testid="stSelectbox"] [data-baseweb="select"],
     [data-testid="stSelectbox"] [role="combobox"] {
         background: #101f40 !important;
-        border: 0 !important;
         border-radius: 10px !important;
         color: #ffffff !important;
-        outline: 0 !important;
+        outline: none !important;
         box-shadow: none !important;
     }
     [data-testid="stSelectbox"] [data-baseweb="select"] > div,
@@ -127,34 +126,18 @@ st.markdown(
         border-radius: 10px !important;
         color: #ffffff !important;
         box-shadow: none !important;
-        outline: 0 !important;
     }
-    [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within > div,
-    [data-testid="stSelectbox"] [role="combobox"]:focus-within > div,
-    [data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within {
-        border: 2px solid #67e8f9 !important;
-        box-shadow: 0 0 0 2px rgba(103, 232, 249, .16) !important;
-        outline: 0 !important;
-    }
-    [data-testid="stSelectbox"] [data-baseweb="select"]::before,
-    [data-testid="stSelectbox"] [data-baseweb="select"]::after,
-    [data-testid="stSelectbox"] [role="combobox"]::before,
-    [data-testid="stSelectbox"] [role="combobox"]::after {
-        border-color: #31558c !important;
-        background: transparent !important;
-        box-shadow: none !important;
+    [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within,
+    [data-testid="stSelectbox"] [role="combobox"]:focus-within,
+    [data-testid="stSelectbox"]:focus-within [data-baseweb="select"] > div {
+        border-color: #22d3ee !important;
+        box-shadow: 0 0 0 2px rgba(34, 211, 238, .2) !important;
+        outline: none !important;
     }
     [data-testid="stSelectbox"] [data-baseweb="select"] *,
     [data-testid="stSelectbox"] [role="combobox"] * {
-        outline: 0 !important;
+        color: #ffffff !important;
     }
-    [data-testid="stSelectbox"] [data-baseweb="select"] *:focus,
-    [data-testid="stSelectbox"] [role="combobox"] *:focus {
-        outline: 0 !important;
-        box-shadow: none !important;
-    }
-    [data-baseweb="select"] * { color: #ffffff !important; }
-
     [data-testid="stFileUploader"] section {
         background: #101f40;
         border: 1px dashed #38bdf8;
@@ -164,165 +147,54 @@ st.markdown(
         border-color: #67e8f9;
     }
 
-    
-/* =========================================================
-   SCAMSHIELD AI - ROUNDED BUTTON-STYLE ANALYSIS TABS
-   ========================================================= */
-
-[data-testid="stTabs"] {
-    width: 100%;
-}
-
-/* Horizontal row and spacing */
-[data-testid="stTabs"] [data-baseweb="tab-list"] {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    justify-content: flex-start !important;
-    align-items: center !important;
-    gap: 16px !important;
-    padding: 8px 2px 14px 2px !important;
-    border: none !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    scrollbar-width: thin;
-    scrollbar-color: #22d3ee #101f40;
-}
-
-/* Remove Streamlit's default underline */
-[data-testid="stTabs"] [data-baseweb="tab-highlight"],
-[data-testid="stTabs"] [data-baseweb="tab-border"] {
-    display: none !important;
-}
-
-/* Each tab becomes a proper rounded button */
-[data-testid="stTabs"] button[data-baseweb="tab"],
-[data-testid="stTabs"] button[role="tab"] {
-    flex: 0 0 auto !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    min-height: 58px !important;
-    padding: 14px 22px !important;
-
-    background: linear-gradient(110deg, #0878ff, #06b6d4) !important;
-    color: #ffffff !important;
-
-    border: 1px solid #168fca !important;
-    border-radius: 13px !important;
-    border-bottom: 1px solid #168fca !important;
-
-    font-size: 17px !important;
-    font-weight: 800 !important;
-    white-space: nowrap !important;
-
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.20) !important;
-    transition: all 0.2s ease !important;
-}
-
-/* Ensure tab labels and icons remain visible */
-[data-testid="stTabs"] button[data-baseweb="tab"] *,
-[data-testid="stTabs"] button[role="tab"] * {
-    color: #ffffff !important;
-    font-weight: 800 !important;
-}
-
-/* Hover effect */
-[data-testid="stTabs"] button[data-baseweb="tab"]:hover,
-[data-testid="stTabs"] button[role="tab"]:hover {
-    background: linear-gradient(110deg, #0868df, #059bb8) !important;
-    border: 1px solid #67e8f9 !important;
-    filter: brightness(1.10);
-}
-
-/* Selected tab */
-[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"],
-[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
-    background: linear-gradient(110deg, #0878ff, #06b6d4) !important;
-    color: #ffffff !important;
-    border: 2px solid #67e8f9 !important;
-    border-bottom: 2px solid #67e8f9 !important;
-    box-shadow: 0 0 12px rgba(34, 211, 238, 0.30) !important;
-}
-
-/* Prevent default tab focus styling from changing the appearance */
-[data-testid="stTabs"] button[data-baseweb="tab"]:focus,
-[data-testid="stTabs"] button[data-baseweb="tab"]:focus-visible {
-    outline: none !important;
-}
-
-/* Mobile: keep one horizontal row with scrolling */
-@media (max-width: 700px) {
+    /* Analysis tabs: rounded button-style tabs in one horizontal row */
+    [data-testid="stTabs"] [role="tablist"],
     [data-testid="stTabs"] [data-baseweb="tab-list"] {
-        gap: 12px !important;
+        display: flex !important;
+        flex-flow: row nowrap !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+        border-bottom: 0 !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        white-space: nowrap !important;
+        scrollbar-width: thin;
+        scrollbar-color: #22d3ee #102440;
     }
-
-    [data-testid="stTabs"] button[data-baseweb="tab"],
-    [data-testid="stTabs"] button[role="tab"] {
-        min-height: 50px !important;
-        padding: 11px 14px !important;
-        font-size: 15px !important;
-    }
-}
-
-
-    /* Hide Streamlit's default active-tab indicator */
-    [data-testid="stTabs"] [data-baseweb="tab-highlight"],
-    [data-testid="stTabs"] [data-baseweb="tab-border"],
-    [data-testid="stTabs"] [data-baseweb="tab-list"]::after {
-        display: none !important;
-        height: 0 !important;
-        opacity: 0 !important;
-        border: 0 !important;
-        background: transparent !important;
-    }
-
+    [data-testid="stTabs"] [role="tab"],
     [data-testid="stTabs"] button[role="tab"] {
         display: inline-flex !important;
         flex: 0 0 auto !important;
         align-items: center !important;
         justify-content: center !important;
         white-space: nowrap !important;
-        color: #ffffff !important;
-        background: linear-gradient(90deg, #0878ff, #06b6d4) !important;
-        border: 1px solid #168fca !important;
-        border-bottom: 1px solid #168fca !important;
+        color: #dbeafe !important;
+        background: #102440 !important;
+        border: 1px solid #31558c !important;
         border-radius: 12px !important;
-        font-size: 1.18rem !important;
+        font-size: 1.08rem !important;
         font-weight: 800 !important;
-        padding: 14px 20px !important;
-        min-height: 56px !important;
+        padding: 13px 16px !important;
+        min-height: 54px !important;
         margin: 0 !important;
-        outline: none !important;
         box-shadow: none !important;
-        text-decoration: none !important;
-        transition: filter .2s ease, border-color .2s ease, box-shadow .2s ease;
+        transition: background .2s ease, border-color .2s ease, color .2s ease;
     }
-    [data-testid="stTabs"] button[role="tab"]:hover {
+    [data-testid="stTabs"] [role="tab"]:hover {
         color: #ffffff !important;
-        background: linear-gradient(90deg, #0868df, #059bb8) !important;
-        border-color: #67e8f9 !important;
-        filter: brightness(1.08);
+        background: #16445a !important;
+        border-color: #22d3ee !important;
     }
-    [data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+    [data-testid="stTabs"] [role="tab"][aria-selected="true"] {
         color: #ffffff !important;
-        background: linear-gradient(90deg, #0878ff, #06b6d4) !important;
-        border: 2px solid #67e8f9 !important;
-        border-bottom: 2px solid #67e8f9 !important;
-        box-shadow: 0 0 0 2px rgba(34, 211, 238, .16) !important;
+        background: #0f766e !important;
+        border: 1px solid #22d3ee !important;
+        box-shadow: 0 0 0 1px rgba(34, 211, 238, .18) !important;
     }
-    [data-testid="stTabs"] button[role="tab"]:focus,
-    [data-testid="stTabs"] button[role="tab"]:focus-visible {
-        outline: none !important;
-        box-shadow: none !important;
-    }
-    [data-testid="stTabs"] button[role="tab"]::after,
-    [data-testid="stTabs"] button[role="tab"]::before {
+    [data-testid="stTabs"] [role="tab"]::after {
         display: none !important;
         content: none !important;
     }
-
     .stButton > button {
         background: linear-gradient(90deg, #0878ff, #06b6d4);
         color: white !important;
@@ -379,7 +251,7 @@ st.markdown(
     @media (max-width: 700px) {
         .block-container { padding-left: 1rem; padding-right: 1rem; }
         [data-testid="stTabs"] [role="tab"] {
-            font-size: 1rem !important;
+            font-size: .92rem !important;
             padding: 10px 12px !important;
             min-height: 48px !important;
         }
