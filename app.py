@@ -102,30 +102,42 @@ st.markdown(
         box-shadow: 0 0 0 2px rgba(34, 211, 238, .18) !important;
         outline: none !important;
     }
-    /* Explanation language label and dropdown */
-    [data-testid="stSelectbox"] label {
+    /* Explanation language label and dropdown - compatible with current Streamlit DOM */
+    [data-testid="stSelectbox"] [data-testid="stWidgetLabel"],
+    [data-testid="stSelectbox"] [data-testid="stWidgetLabel"] p,
+    [data-testid="stSelectbox"] label,
+    .stSelectbox label {
         color: #67e8f9 !important;
         font-size: 1.25rem !important;
         font-weight: 800 !important;
     }
-    [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+    [data-testid="stSelectbox"] [data-baseweb="select"],
+    [data-testid="stSelectbox"] [role="combobox"] {
+        background: #101f40 !important;
+        border-radius: 10px !important;
+        color: #ffffff !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+    [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+    [data-testid="stSelectbox"] [role="combobox"] > div {
         background: #101f40 !important;
         border: 1px solid #31558c !important;
-        color: #ffffff !important;
         border-radius: 10px !important;
-        box-shadow: none !important;
-        outline: none !important;
-    }
-    [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within > div {
-        border: 2px solid #22d3ee !important;
-        box-shadow: 0 0 0 2px rgba(34, 211, 238, .18) !important;
-        outline: none !important;
-    }
-    [data-testid="stSelectbox"] [data-baseweb="select"] *:focus {
-        outline: none !important;
+        color: #ffffff !important;
         box-shadow: none !important;
     }
-    [data-baseweb="select"] * { color: #ffffff !important; }
+    [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within,
+    [data-testid="stSelectbox"] [role="combobox"]:focus-within,
+    [data-testid="stSelectbox"]:focus-within [data-baseweb="select"] > div {
+        border-color: #22d3ee !important;
+        box-shadow: 0 0 0 2px rgba(34, 211, 238, .2) !important;
+        outline: none !important;
+    }
+    [data-testid="stSelectbox"] [data-baseweb="select"] *,
+    [data-testid="stSelectbox"] [role="combobox"] * {
+        color: #ffffff !important;
+    }
     [data-testid="stFileUploader"] section {
         background: #101f40;
         border: 1px dashed #38bdf8;
@@ -135,18 +147,27 @@ st.markdown(
         border-color: #67e8f9;
     }
 
-    /* Analysis tabs: rounded horizontal button-style navigation */
-    div[data-testid="stTabs"] [data-baseweb="tab-list"] {
+    /* Analysis tabs: rounded button-style tabs in one horizontal row */
+    [data-testid="stTabs"] [role="tablist"],
+    [data-testid="stTabs"] [data-baseweb="tab-list"] {
         display: flex !important;
-        flex-wrap: nowrap !important;
+        flex-flow: row nowrap !important;
+        align-items: stretch !important;
         gap: 8px !important;
         border-bottom: 0 !important;
         overflow-x: auto !important;
+        overflow-y: hidden !important;
+        white-space: nowrap !important;
         scrollbar-width: thin;
         scrollbar-color: #22d3ee #102440;
     }
-    div[data-testid="stTabs"] button[role="tab"] {
+    [data-testid="stTabs"] [role="tab"],
+    [data-testid="stTabs"] button[role="tab"] {
+        display: inline-flex !important;
         flex: 0 0 auto !important;
+        align-items: center !important;
+        justify-content: center !important;
+        white-space: nowrap !important;
         color: #dbeafe !important;
         background: #102440 !important;
         border: 1px solid #31558c !important;
@@ -156,20 +177,24 @@ st.markdown(
         padding: 13px 16px !important;
         min-height: 54px !important;
         margin: 0 !important;
+        box-shadow: none !important;
         transition: background .2s ease, border-color .2s ease, color .2s ease;
     }
-    div[data-testid="stTabs"] button[role="tab"]:hover {
+    [data-testid="stTabs"] [role="tab"]:hover {
         color: #ffffff !important;
         background: #16445a !important;
         border-color: #22d3ee !important;
     }
-    div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+    [data-testid="stTabs"] [role="tab"][aria-selected="true"] {
         color: #ffffff !important;
         background: #0f766e !important;
         border: 1px solid #22d3ee !important;
         box-shadow: 0 0 0 1px rgba(34, 211, 238, .18) !important;
     }
-
+    [data-testid="stTabs"] [role="tab"]::after {
+        display: none !important;
+        content: none !important;
+    }
     .stButton > button {
         background: linear-gradient(90deg, #0878ff, #06b6d4);
         color: white !important;
@@ -225,7 +250,7 @@ st.markdown(
 
     @media (max-width: 700px) {
         .block-container { padding-left: 1rem; padding-right: 1rem; }
-        div[data-testid="stTabs"] button[role="tab"] {
+        [data-testid="stTabs"] [role="tab"] {
             font-size: .92rem !important;
             padding: 10px 12px !important;
             min-height: 48px !important;
