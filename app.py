@@ -164,24 +164,108 @@ st.markdown(
         border-color: #67e8f9;
     }
 
-    /* Analysis tabs: blue-cyan action-button style, with clear spacing */
-    [data-testid="stTabs"] [role="tablist"],
+    
+/* =========================================================
+   SCAMSHIELD AI - ROUNDED BUTTON-STYLE ANALYSIS TABS
+   ========================================================= */
+
+[data-testid="stTabs"] {
+    width: 100%;
+}
+
+/* Horizontal row and spacing */
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 16px !important;
+    padding: 8px 2px 14px 2px !important;
+    border: none !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: thin;
+    scrollbar-color: #22d3ee #101f40;
+}
+
+/* Remove Streamlit's default underline */
+[data-testid="stTabs"] [data-baseweb="tab-highlight"],
+[data-testid="stTabs"] [data-baseweb="tab-border"] {
+    display: none !important;
+}
+
+/* Each tab becomes a proper rounded button */
+[data-testid="stTabs"] button[data-baseweb="tab"],
+[data-testid="stTabs"] button[role="tab"] {
+    flex: 0 0 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-height: 58px !important;
+    padding: 14px 22px !important;
+
+    background: linear-gradient(110deg, #0878ff, #06b6d4) !important;
+    color: #ffffff !important;
+
+    border: 1px solid #168fca !important;
+    border-radius: 13px !important;
+    border-bottom: 1px solid #168fca !important;
+
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.20) !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Ensure tab labels and icons remain visible */
+[data-testid="stTabs"] button[data-baseweb="tab"] *,
+[data-testid="stTabs"] button[role="tab"] * {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+}
+
+/* Hover effect */
+[data-testid="stTabs"] button[data-baseweb="tab"]:hover,
+[data-testid="stTabs"] button[role="tab"]:hover {
+    background: linear-gradient(110deg, #0868df, #059bb8) !important;
+    border: 1px solid #67e8f9 !important;
+    filter: brightness(1.10);
+}
+
+/* Selected tab */
+[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"],
+[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+    background: linear-gradient(110deg, #0878ff, #06b6d4) !important;
+    color: #ffffff !important;
+    border: 2px solid #67e8f9 !important;
+    border-bottom: 2px solid #67e8f9 !important;
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.30) !important;
+}
+
+/* Prevent default tab focus styling from changing the appearance */
+[data-testid="stTabs"] button[data-baseweb="tab"]:focus,
+[data-testid="stTabs"] button[data-baseweb="tab"]:focus-visible {
+    outline: none !important;
+}
+
+/* Mobile: keep one horizontal row with scrolling */
+@media (max-width: 700px) {
     [data-testid="stTabs"] [data-baseweb="tab-list"] {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        gap: 16px !important;
-        border: 0 !important;
-        border-bottom: 0 !important;
-        overflow-x: auto !important;
-        overflow-y: hidden !important;
-        white-space: nowrap !important;
-        scrollbar-width: thin;
-        scrollbar-color: #22d3ee #102440;
-        padding: 5px 0 9px 0 !important;
+        gap: 12px !important;
     }
+
+    [data-testid="stTabs"] button[data-baseweb="tab"],
+    [data-testid="stTabs"] button[role="tab"] {
+        min-height: 50px !important;
+        padding: 11px 14px !important;
+        font-size: 15px !important;
+    }
+}
+
 
     /* Hide Streamlit's default active-tab indicator */
     [data-testid="stTabs"] [data-baseweb="tab-highlight"],
