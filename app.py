@@ -102,11 +102,28 @@ st.markdown(
         box-shadow: 0 0 0 2px rgba(34, 211, 238, .18) !important;
         outline: none !important;
     }
-    [data-baseweb="select"] > div {
+    /* Explanation language label and dropdown */
+    [data-testid="stSelectbox"] label {
+        color: #67e8f9 !important;
+        font-size: 1.25rem !important;
+        font-weight: 800 !important;
+    }
+    [data-testid="stSelectbox"] [data-baseweb="select"] > div {
         background: #101f40 !important;
-        border-color: #31558c !important;
+        border: 1px solid #31558c !important;
         color: #ffffff !important;
         border-radius: 10px !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+    [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within > div {
+        border: 2px solid #22d3ee !important;
+        box-shadow: 0 0 0 2px rgba(34, 211, 238, .18) !important;
+        outline: none !important;
+    }
+    [data-testid="stSelectbox"] [data-baseweb="select"] *:focus {
+        outline: none !important;
+        box-shadow: none !important;
     }
     [data-baseweb="select"] * { color: #ffffff !important; }
     [data-testid="stFileUploader"] section {
@@ -118,24 +135,39 @@ st.markdown(
         border-color: #67e8f9;
     }
 
-    /* Analysis tabs */
+    /* Analysis tabs: rounded horizontal button-style navigation */
     div[data-testid="stTabs"] [data-baseweb="tab-list"] {
-        gap: 8px;
-        border-bottom: 1px solid #244b7a;
-        flex-wrap: wrap;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
+        border-bottom: 0 !important;
+        overflow-x: auto !important;
+        scrollbar-width: thin;
+        scrollbar-color: #22d3ee #102440;
     }
     div[data-testid="stTabs"] button[role="tab"] {
+        flex: 0 0 auto !important;
         color: #dbeafe !important;
-        font-size: 1rem !important;
-        font-weight: 750 !important;
+        background: #102440 !important;
+        border: 1px solid #31558c !important;
+        border-radius: 12px !important;
+        font-size: 1.08rem !important;
+        font-weight: 800 !important;
         padding: 13px 16px !important;
-        min-height: 52px;
-        border-radius: 10px 10px 0 0;
+        min-height: 54px !important;
+        margin: 0 !important;
+        transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    div[data-testid="stTabs"] button[role="tab"]:hover {
+        color: #ffffff !important;
+        background: #16445a !important;
+        border-color: #22d3ee !important;
     }
     div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
-        color: #67e8f9 !important;
-        background: rgba(8, 120, 255, .16);
-        border-bottom: 3px solid #06b6d4;
+        color: #ffffff !important;
+        background: #0f766e !important;
+        border: 1px solid #22d3ee !important;
+        box-shadow: 0 0 0 1px rgba(34, 211, 238, .18) !important;
     }
 
     .stButton > button {
@@ -194,8 +226,9 @@ st.markdown(
     @media (max-width: 700px) {
         .block-container { padding-left: 1rem; padding-right: 1rem; }
         div[data-testid="stTabs"] button[role="tab"] {
-            font-size: .88rem !important;
-            padding: 9px 10px !important;
+            font-size: .92rem !important;
+            padding: 10px 12px !important;
+            min-height: 48px !important;
         }
         .result-value { font-size: 1.35rem; }
     }
